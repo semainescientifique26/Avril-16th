@@ -1,0 +1,3027 @@
+﻿<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semaine de la Science 2026 — ENPO Maurice Audin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* =============================================
+       CSS VARIABLES — ENPO OFFICIAL PALETTE
+       ============================================= */
+    :root {
+      --navy:       #0B1F3A;
+      --navy-mid:   #162F52;
+      --navy-light: #1F4070;
+      --gold:       #C8A84B;
+      --gold-light: #E2C46E;
+      --gold-pale:  #F5EDD5;
+      --white:      #FFFFFF;
+      --off-white:  #F7F8FA;
+      --mist:       #EEF1F6;
+      --slate:      #6B7A94;
+      --text:       #1A2840;
+      --text-light: #4A5A72;
+      --border:     rgba(200,168,75,0.2);
+      --shadow:     0 8px 48px rgba(11,31,58,0.12);
+      --shadow-lg:  0 24px 80px rgba(11,31,58,0.18);
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-arabic:  'Noto Naskh Arabic', serif;
+
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* =============================================
+       RESET & BASE
+       ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      pointer-events: none;
+    }
+    
+    img[title] {
+      pointer-events: auto;
+    }
+    
+    img:hover {
+      pointer-events: none !important;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* =============================================
+       SCROLLBAR
+       ============================================= */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* =============================================
+       NAVIGATION
+       ============================================= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(11,31,58,0);
+      backdrop-filter: blur(0px);
+      transition: var(--transition);
+    }
+
+    nav.scrolled {
+      background: rgba(11,31,58,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo-icon {
+      width: 60px; height: 50px;
+      background: transparent;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .nav-logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .nav-brand-text {
+      color: var(--white);
+    }
+
+    .nav-brand-text .abbr {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .nav-brand-text .full {
+      font-size: 0.625rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-light);
+      background: rgba(200,168,75,0.12);
+    }
+
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--navy) !important;
+      font-weight: 600 !important;
+      padding: 8px 20px !important;
+      border-radius: 8px !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* =============================================
+       HERO SECTION
+       ============================================= */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    /* Animated geometric background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 40%, rgba(31,64,112,0.8) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 60%, rgba(200,168,75,0.08) 0%, transparent 60%);
+    }
+
+    /* Decorative grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridPan 30s linear infinite;
+    }
+
+    @keyframes gridPan {
+      from { background-position: 0 0; }
+      to { background-position: 60px 60px; }
+    }
+
+    /* Orbiting circles */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(200,168,75,0.15);
+      animation: orbSpin linear infinite;
+    }
+
+    .hero-orb:nth-child(1) {
+      width: 600px; height: 600px;
+      top: -150px; right: -150px;
+      animation-duration: 60s;
+    }
+
+    .hero-orb:nth-child(2) {
+      width: 400px; height: 400px;
+      bottom: -100px; left: 5%;
+      animation-duration: 45s;
+      border-color: rgba(200,168,75,0.08);
+    }
+
+    .hero-orb:nth-child(3) {
+      width: 200px; height: 200px;
+      top: 30%; right: 20%;
+      animation-duration: 30s;
+      animation-direction: reverse;
+    }
+
+    @keyframes orbSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Gold accent line */
+    .hero-accent-line {
+      position: absolute;
+      left: 0; right: 0;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+      opacity: 0.1;
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat linear infinite;
+    }
+
+    @keyframes particleFloat {
+      0% { opacity: 0; transform: translateY(100vh) scale(0); }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.2; }
+      100% { opacity: 0; transform: translateY(-20vh) scale(1.5); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(200,168,75,0.12);
+      border: 1px solid rgba(200,168,75,0.3);
+      border-radius: 100px;
+      padding: 8px 20px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroFadeIn 0.8s ease forwards 0.3s;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hero-badge span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .hero-arabic {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.75rem;
+      direction: rtl;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroFadeIn 0.8s ease forwards 0.5s;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroFadeIn 0.8s ease forwards 0.65s;
+    }
+
+    .hero-title .accent {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-year {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      letter-spacing: 0.1em;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroFadeIn 0.8s ease forwards 0.8s;
+    }
+
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroFadeIn 0.8s ease forwards 0.95s;
+    }
+
+    .hero-date-item {
+      text-align: center;
+    }
+
+    .hero-date-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-date-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    .hero-date-arrow {
+      font-size: 1.5rem;
+      color: rgba(200,168,75,0.4);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroFadeIn 0.8s ease forwards 1.1s;
+    }
+
+    @keyframes heroFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(200,168,75,0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.4);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: heroFadeIn 0.8s ease forwards 1.4s;
+    }
+
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* =============================================
+       SHARED SECTION STYLES
+       ============================================= */
+    section {
+      padding: 100px 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-title.light {
+      color: var(--white);
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-light);
+      max-width: 580px;
+      line-height: 1.75;
+    }
+
+    .section-desc.light {
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* =============================================
+       ABOUT SECTION
+       ============================================= */
+    #about {
+      background: var(--off-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      right: -200px; top: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(200,168,75,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card-main {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+
+    .about-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .about-stat {
+      text-align: center;
+      padding: 24px 16px;
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      border: 1px solid rgba(200,168,75,0.15);
+      transition: var(--transition);
+    }
+
+    .about-stat:hover {
+      background: rgba(200,168,75,0.08);
+      border-color: rgba(200,168,75,0.3);
+      transform: translateY(-4px);
+    }
+
+    .about-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .about-stat-label {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+    }
+
+    .about-tag {
+      position: absolute;
+      right: -20px;
+      bottom: 40px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow);
+    }
+
+    .about-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 1.5rem;
+    }
+
+    .pillar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--mist);
+      color: var(--navy-mid);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(11,31,58,0.08);
+      transition: var(--transition);
+    }
+
+    .pillar-chip i {
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    .pillar-chip:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .director-card {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: var(--mist);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--gold);
+    }
+
+    .director-avatar {
+      width: 52px; height: 52px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      color: var(--gold);
+      overflow: hidden;
+    }
+
+    .director-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .director-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .director-title {
+      font-size: 0.75rem;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    /* =============================================
+       TIMELINE SECTION
+       ============================================= */
+    #programme {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #programme::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,168,75,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,168,75,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .programme-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .timeline {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Vertical line */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50px;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+      opacity: 0.3;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3rem 100px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    /* Timeline dot */
+    .tl-dot {
+      position: absolute;
+      left: 36px;
+      top: 24px;
+      width: 28px; height: 28px;
+      background: var(--navy-mid);
+      border: 2px solid rgba(200,168,75,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      z-index: 2;
+    }
+
+    .tl-dot i {
+      font-size: 0.7rem;
+      color: rgba(200,168,75,0.5);
+      transition: var(--transition);
+    }
+
+    .timeline-item.open .tl-dot {
+      background: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 6px rgba(200,168,75,0.15), 0 0 0 12px rgba(200,168,75,0.06);
+    }
+
+    .timeline-item.open .tl-dot i {
+      color: var(--navy);
+    }
+
+    .tl-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,168,75,0.12);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .tl-card:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(200,168,75,0.25);
+    }
+
+    .timeline-item.open .tl-card {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(200,168,75,0.35);
+    }
+
+    .tl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+    }
+
+    .tl-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .tl-icon {
+      width: 44px; height: 44px;
+      background: rgba(200,168,75,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .tl-icon i {
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .timeline-item.open .tl-icon {
+      background: var(--gold);
+    }
+
+    .timeline-item.open .tl-icon i {
+      color: var(--navy);
+    }
+
+    .tl-date-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+      margin-bottom: 3px;
+    }
+
+    .tl-day-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .tl-toggle {
+      width: 32px; height: 32px;
+      background: rgba(200,168,75,0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .tl-toggle i {
+      font-size: 0.75rem;
+      color: var(--gold);
+      transition: var(--transition);
+    }
+
+    .timeline-item.open .tl-toggle {
+      background: rgba(200,168,75,0.2);
+    }
+
+    .timeline-item.open .tl-toggle i {
+      transform: rotate(180deg);
+    }
+
+    .tl-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .timeline-item.open .tl-body {
+      max-height: 600px;
+    }
+
+    .tl-body-inner {
+      padding: 0 28px 28px;
+      border-top: 1px solid rgba(200,168,75,0.1);
+      padding-top: 20px;
+    }
+
+    .tl-events {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tl-event {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: var(--transition);
+    }
+
+    .tl-event:hover {
+      background: rgba(200,168,75,0.05);
+      border-color: rgba(200,168,75,0.15);
+    }
+
+    .tl-event-icon {
+      width: 32px; height: 32px;
+      background: rgba(200,168,75,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tl-event-icon i {
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    .tl-event-content {}
+
+    .tl-event-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .tl-event-desc {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+    }
+
+    .tl-event-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 6px;
+    }
+
+    .tl-event-tag.morning {
+      background: rgba(74,144,217,0.15);
+      color: #7AB5E8;
+    }
+
+    .tl-event-tag.afternoon {
+      background: rgba(200,168,75,0.15);
+      color: var(--gold-light);
+    }
+
+    .tl-event-tag.allday {
+      background: rgba(80,200,120,0.12);
+      color: #7DCF9F;
+    }
+
+    .tl-special-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(200,168,75,0.15), rgba(200,168,75,0.05));
+      border: 1px solid rgba(200,168,75,0.3);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-top: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Day 5 special */
+    .tl-final-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(200,168,75,0.2), rgba(200,168,75,0.05));
+      border: 1px solid rgba(200,168,75,0.4);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .tl-final-badge i {
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .tl-final-badge-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    /* =============================================
+       CLUBS SECTION
+       ============================================= */
+    #clubs {
+      background: var(--off-white);
+    }
+
+    .clubs-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      gap: 2rem;
+    }
+
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .club-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      border: 1px solid rgba(11,31,58,0.07);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      group: club;
+    }
+
+    .club-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .club-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: rgba(200,168,75,0.2);
+    }
+
+    .club-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .club-icon {
+      width: 56px; height: 56px;
+      background: var(--navy);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .club-icon img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      padding: 8px;
+    }
+
+    .club-card:hover .club-icon {
+      background: var(--gold);
+    }
+
+    .club-card:hover .club-icon img {
+      opacity: 0.9;
+    }
+
+    .club-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .club-role {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .club-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+
+    /* =============================================
+       SCHOOL SECTION
+       ============================================= */
+    #ecole {
+      background: var(--white);
+    }
+
+    .school-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .dept-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 2rem;
+    }
+
+    .dept-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--mist);
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: var(--transition);
+      cursor: default;
+    }
+
+    .dept-item:hover {
+      background: var(--navy);
+      border-color: rgba(200,168,75,0.2);
+      transform: translateX(6px);
+    }
+
+    .dept-item:hover .dept-icon,
+    .dept-item:hover .dept-name {
+      color: var(--white);
+    }
+
+    .dept-item:hover .dept-icon {
+      color: var(--gold);
+    }
+
+    .dept-icon {
+      font-size: 1rem;
+      color: var(--navy-mid);
+      width: 20px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .dept-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: var(--transition);
+    }
+
+    .school-visual {
+      position: relative;
+    }
+
+    .school-card {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .school-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 100% 60% at 100% 0%, rgba(200,168,75,0.12) 0%, transparent 60%);
+    }
+
+    .school-card-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .school-card-sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2rem;
+      letter-spacing: 0.06em;
+      position: relative;
+    }
+
+    .school-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      position: relative;
+    }
+
+    .school-metric {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,168,75,0.1);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    .school-metric:hover {
+      background: rgba(200,168,75,0.08);
+      border-color: rgba(200,168,75,0.25);
+    }
+
+    .school-metric-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .school-metric-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .school-location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(200,168,75,0.1);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      position: relative;
+    }
+
+    .school-location i {
+      color: var(--gold);
+    }
+
+    /* =============================================
+       PARTNERS SECTION
+       ============================================= */
+    #partenaires {
+      background: var(--off-white);
+    }
+
+    .partners-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .partner-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      border: 1px solid rgba(11,31,58,0.07);
+      transition: var(--transition);
+    }
+
+    .partner-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: rgba(200,168,75,0.2);
+    }
+
+    .partner-logo-placeholder {
+      width: 72px; height: 72px;
+      background: var(--mist);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      transition: var(--transition);
+    }
+
+    .partner-logo-placeholder i {
+      font-size: 1.6rem;
+      color: var(--navy-light);
+      transition: var(--transition);
+    }
+
+    .partner-card:hover .partner-logo-placeholder {
+      background: var(--navy);
+    }
+
+    .partner-card:hover .partner-logo-placeholder i {
+      color: var(--gold);
+    }
+
+    .partner-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .partner-type {
+      font-size: 0.72rem;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* =============================================
+       MEDIA SECTION
+       ============================================= */
+    #media {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+
+    .gallery-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .category-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .category-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(200,168,75,0.3);
+    }
+
+    .category-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .category-section[data-category="openday"] .category-gallery {
+      grid-template-columns: repeat(2, 200px);
+      gap: 40px;
+      justify-content: start;
+    }
+
+    .category-section[data-category="openday"] .gallery-item {
+      width: 200px;
+      height: 200px;
+    }
+
+    .gallery-item {
+      background: linear-gradient(135deg, rgba(11,31,58,0.6), rgba(31,64,112,0.4));
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid rgba(200,168,75,0.25);
+      box-shadow: 0 8px 32px rgba(11,31,58,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+      aspect-ratio: 1;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(200,168,75,0.5);
+      box-shadow: 0 18px 48px rgba(200,168,75,0.2), inset 0 1px 0 rgba(255,255,255,0.15);
+      z-index: 2;
+    }
+
+    .gallery-item:nth-child(1) {
+      grid-column: unset;
+      grid-row: unset;
+    }
+
+    .gallery-item:nth-child(5) {
+      grid-column: unset;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(15,35,70,0.8), rgba(20,50,100,0.6));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .gallery-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0, rgba(200,168,75,0.1), transparent);
+      pointer-events: none;
+    }
+
+    .gallery-item:nth-child(1) .gallery-placeholder {
+      height: auto;
+    }
+
+    .gallery-item:nth-child(5) .gallery-placeholder {
+      height: auto;
+    }
+
+    .gallery-placeholder i {
+      font-size: 1.5rem;
+      color: rgba(200,168,75,0.4);
+    }
+
+    .gallery-svg {
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      opacity: 0.95;
+      transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .gallery-svg:hover::after {
+      display: none !important;
+    }
+
+    .gallery-item:hover .gallery-svg {
+      opacity: 1;
+      filter: drop-shadow(0 8px 24px rgba(200,168,75,0.3));
+    }
+
+    .gallery-placeholder span {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,31,58,0.95), rgba(11,31,58,0.5) 60%, transparent);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      backdrop-filter: blur(0px);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+      backdrop-filter: blur(2px);
+    }
+
+    .gallery-overlay-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(200,168,75,0.95);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gallery-overlay-text i {
+      font-size: 1rem;
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    footer {
+      background: #060F1E;
+      padding: 64px 0 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+      opacity: 0.2;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand {}
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-logo-icon {
+      width: 60px; height: 60px;
+      background: transparent;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    
+    .footer-logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .footer-logo-text .abbr {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.08em;
+    }
+
+    .footer-logo-text .full {
+      font-size: 0.6rem;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .footer-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+      max-width: 280px;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-ministry {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-ministry i {
+      color: var(--gold);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .footer-ministry p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.5;
+      font-family: var(--font-arabic);
+    }
+
+    .footer-col-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+      padding-left: 4px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.85rem;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .social-link:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .footer-contact-item i {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .footer-contact-item span {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom-left {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer-bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer-bottom-right .dot {
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+
+    /* =============================================
+       MOBILE NAVIGATION
+       ============================================= */
+    .mobile-menu {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      transition: var(--transition);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gold);
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* =============================================
+       PROGRESS BAR
+       ============================================= */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: var(--gold);
+      z-index: 2000;
+      transition: width 0.1s linear;
+    }
+
+    /* =============================================
+       RESPONSIVE
+       ============================================= */
+    @media (max-width: 1024px) {
+      .about-grid,
+      .school-layout { grid-template-columns: 1fr; gap: 40px; }
+      .clubs-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .category-gallery { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 60px 0; }
+      .container { padding: 0 1.5rem; }
+      
+      /* Gallery media - images plus petites sauf porte ouverte */
+      .category-gallery { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .category-section:not([data-category="openday"]) .gallery-item { aspect-ratio: 1; }
+      .category-section:not([data-category="openday"]) .gallery-svg { width: 80%; height: 80%; }
+      
+      /* Navigation */
+      .nav-links { display: none; }
+      .hamburger { display: flex; width: 28px; padding: 2px; }
+      .hamburger span { width: 20px; height: 2px; }
+      
+      /* Hero */
+      .hero-title { font-size: clamp(2rem, 6vw, 3.5rem); }
+      .hero-subtitle { font-size: 0.9rem; }
+      .hero-date { flex-direction: column; gap: 12px; margin-bottom: 1.5rem; }
+      .hero-date-num { font-size: 2rem; }
+      .hero-actions { gap: 10px; }
+      .btn-primary, .btn-secondary { padding: 12px 24px; font-size: 0.8rem; }
+      
+      /* Sections */
+      .about-grid,
+      .school-layout { gap: 30px; }
+      .clubs-grid { grid-template-columns: 1fr; }
+      .partners-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      
+      /* Timeline */
+      .timeline::before { left: 16px; }
+      .timeline-item { padding-left: 56px; }
+      .tl-dot { left: 2px; }
+      .tl-header { padding: 18px 20px; }
+      .tl-icon { width: 36px; height: 36px; }
+      .tl-icon i { font-size: 0.85rem; }
+      .tl-day-title { font-size: 1rem; }
+      .tl-body-inner { padding: 0 20px 20px; }
+      
+      /* Gallery */
+      .category-gallery { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .category-section[data-category="openday"] .category-gallery { grid-template-columns: repeat(2, 160px); gap: 25px; }
+      .category-section[data-category="openday"] .gallery-item { width: 160px; height: 160px; }
+      
+      /* Footer - Logo amélioration */
+      .footer-logo-icon { width: 52px; height: 52px; }
+      
+      /* Mobile Menu */
+      .mobile-menu { gap: 1.5rem; }
+      .mobile-menu a { font-size: 1.5rem; color: rgba(255,255,255,0.8); }
+      .mobile-close { font-size: 1.2rem; top: 16px; right: 16px; }
+    }
+
+    @media (max-width: 640px) {
+      html { font-size: 14px; }
+      section { padding: 50px 0; }
+      .container { padding: 0 1rem; }
+      
+      /* Hero */
+      .hero-title { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+      .hero-badge { padding: 6px 14px; margin-bottom: 1rem; }
+      .hero-subtitle { font-size: 0.85rem; margin-bottom: 1.5rem; }
+      .hero-date-arrow { font-size: 1rem; }
+      
+      /* About section */
+      .about-visual { margin-bottom: 2rem; }
+      .about-stat-grid { gap: 12px; grid-template-columns: 1fr; }
+      .about-stat { padding: 16px 12px; }
+      .about-stat-num { font-size: 2rem; }
+      .about-stat-label { font-size: 0.65rem; }
+      .about-card-main { padding: 24px; }
+      .about-tag { font-size: 0.65rem; padding: 8px 16px; }
+      .pillar-chip { font-size: 0.75rem; padding: 6px 12px; }
+      .director-card { padding: 14px; gap: 10px; }
+      .director-avatar { width: 40px; height: 40px; }
+      .director-name { font-size: 0.75rem; }
+      .director-title { font-size: 0.6rem; }
+      
+      /* Clubs */
+      .clubs-header { gap: 1rem; margin-bottom: 2rem; flex-direction: column; }
+      .clubs-grid { grid-template-columns: 1fr; gap: 20px; }
+      .club-card { padding: 24px 18px; border-radius: 12px; }
+      .club-icon { width: 44px; height: 44px; margin-bottom: 1rem; }
+      .club-name { font-size: 1.1rem; margin-bottom: 0.3rem; }
+      .club-role { font-size: 0.65rem; margin-bottom: 0.5rem; }
+      .club-desc { font-size: 0.78rem; line-height: 1.5; }
+      
+      /* Gallery */
+      .category-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .category-section:not([data-category="openday"]) .gallery-item { aspect-ratio: 1; width: 100%; max-width: none; }
+      .category-section:not([data-category="openday"]) .gallery-svg { width: 90%; height: 90%; }
+      .category-section[data-category="openday"] .category-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .category-section[data-category="openday"] .gallery-item { width: 100%; height: auto; aspect-ratio: 1; }
+      .gallery-svg { width: 90%; height: 90%; }
+      .gallery-placeholder { padding: 8px; }
+      .category-title { font-size: 1rem; padding-bottom: 8px; }
+      
+      /* Footer logo */
+      .footer-logo-icon { width: 50px; height: 50px; }
+      .footer-logo-text .abbr { font-size: 1.05rem; }
+      
+      /* Footer */
+      .footer-grid { gap: 24px; }
+      .footer-desc { max-width: 100%; font-size: 0.75rem; }
+      .social-link { width: 32px; height: 32px; font-size: 0.75rem; }
+      .footer-contact-item { font-size: 0.75rem; }
+      
+      /* Timeline */
+      .timeline-item { padding-left: 44px; padding-bottom: 1.5rem; }
+      .tl-dot { width: 20px; height: 20px; top: 16px; left: 0; }
+      .tl-dot i { font-size: 0.6rem; }
+      .tl-header { padding: 12px 14px; gap: 10px; }
+      .tl-icon { width: 32px; height: 32px; }
+      .tl-day-title { font-size: 0.9rem; }
+      .tl-date-label { font-size: 0.6rem; }
+      .tl-event { gap: 10px; padding: 10px 12px; }
+      .tl-event-icon { width: 28px; height: 28px; }
+      .tl-event-title { font-size: 0.85rem; }
+      .tl-event-desc { font-size: 0.75rem; }
+    }
+
+    @media (max-width: 480px) {
+      html { font-size: 13px; }
+      section { padding: 40px 0; }
+      
+      /* Hero - Meilleur spacing pour mobile */
+      .hero-content { padding: 0 1rem; }
+      .hero-title { font-size: clamp(1.5rem, 4.5vw, 2.2rem); line-height: 1.2; }
+      .hero-subtitle { font-size: 0.85rem; margin-bottom: 2rem; }
+      .hero-badge { padding: 6px 12px; margin-bottom: 1.5rem; font-size: 0.65rem; }
+      .hero-date { flex-direction: column; gap: 15px; margin-bottom: 2rem; }
+      .hero-date-num { font-size: 1.5rem; }
+      .hero-date-label { font-size: 0.55rem; }
+      .hero-actions { flex-direction: column; gap: 12px; }
+      .btn-primary, .btn-secondary { width: 100%; padding: 12px 18px; font-size: 0.75rem; }
+      
+      /* About section - Mobile optimization */
+      .about-stat-grid { grid-template-columns: 1fr; gap: 10px; }
+      .about-stat { padding: 12px 10px; }
+      .about-stat-num { font-size: 1.8rem; }
+      .about-stat-label { font-size: 0.6rem; }
+      .about-card-main { padding: 20px; }
+      .about-tag { font-size: 0.6rem; padding: 6px 12px; right: -15px; bottom: 30px; }
+      .pillar-chip { font-size: 0.7rem; padding: 5px 10px; }
+      .director-card { padding: 12px; gap: 10px; }
+      .director-avatar { width: 38px; height: 38px; }
+      .director-name { font-size: 0.7rem; }
+      .director-title { font-size: 0.55rem; margin-top: 1px; }
+      
+      /* Sections */
+      .section-title { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+      .section-desc { font-size: 0.9rem; }
+      
+      /* Gallery */
+      .category-gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .category-section:not([data-category="openday"]) .gallery-item { width: 100%; max-width: none; aspect-ratio: 1; }
+      .category-section:not([data-category="openday"]) .gallery-svg { width: 85%; height: 85%; }
+      .category-section[data-category="openday"] .category-gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .category-section[data-category="openday"] .gallery-item { width: 100%; height: auto; aspect-ratio: 1; }
+      .category-section { gap: 8px; }
+      .gallery-placeholder { padding: 6px; }
+      .category-title { font-size: 0.95rem; }
+      
+      /* Clubs */
+      .clubs-header { flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+      .clubs-grid { grid-template-columns: 1fr; gap: 16px; }
+      .club-card { padding: 18px 14px; border-radius: 10px; }
+      .club-icon { width: 38px; height: 38px; margin-bottom: 0.7rem; }
+      .club-name { font-size: 0.95rem; margin-bottom: 0.2rem; font-weight: 600; }
+      .club-role { font-size: 0.55rem; margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+      .club-desc { font-size: 0.72rem; line-height: 1.4; }
+      
+      /* Timeline */
+      .timeline::before { left: 8px; }
+      .timeline-item { padding-left: 36px; }
+      .tl-dot { width: 16px; height: 16px; left: 0; top: 12px; }
+      .tl-header { padding: 10px 12px; }
+      .tl-day-title { font-size: 0.85rem; }
+      .tl-date-label { font-size: 0.55rem; }
+      .tl-event { gap: 8px; padding: 8px 10px; }
+      .tl-event-icon { width: 24px; height: 24px; }
+      .tl-event-title { font-size: 0.8rem; }
+      .tl-event-desc { font-size: 0.7rem; }
+      
+      /* Footer */
+      .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+      .footer-logo-icon { width: 48px; height: 48px; }
+      .footer-logo-text .abbr { font-size: 0.95rem; }
+      .footer-contact-item { font-size: 0.7rem; }
+      .footer-socials { gap: 8px; }
+      .social-link { width: 28px; height: 28px; font-size: 0.65rem; }
+      
+      /* School */
+      .school-metrics { grid-template-columns: 1fr; gap: 12px; }
+      .school-metric { padding: 14px; }
+      .school-metric-num { font-size: 1.5rem; }
+      
+      /* Mobile Menu */
+      .mobile-menu { gap: 1.2rem; }
+      .mobile-menu a { font-size: 1.2rem; }
+      .mobile-close { font-size: 1rem; }
+      
+      /* Departments */
+      .dept-item { padding: 10px 12px; gap: 8px; }
+      .dept-icon { font-size: 0.85rem; }
+      .dept-name { font-size: 0.8rem; }
+      
+      /* Director card */
+      .director-card { padding: 12px; gap: 10px; }
+      .director-avatar { width: 44px; height: 44px; }
+      .director-name { font-size: 0.8rem; }
+      .director-title { font-size: 0.65rem; }
+    }
+
+    @media (max-width: 360px) {
+      html { font-size: 12px; }
+      .container { padding: 0 0.75rem; }
+      .hero-title { font-size: clamp(1.3rem, 4vw, 1.8rem); }
+      .category-section[data-category="openday"] .gallery-item { height: 100px; }
+      
+      /* About - Ultra small screens */
+      .about-stat { padding: 10px 8px; }
+      .about-stat-num { font-size: 1.6rem; }
+      .pillar-chip { font-size: 0.65rem; padding: 4px 8px; }
+      .director-avatar { width: 36px; height: 36px; }
+      
+      /* Clubs - Ultra small screens */
+      .club-card { padding: 16px 12px; }
+      .club-icon { width: 36px; height: 36px; }
+      .club-name { font-size: 0.9rem; }
+      .club-desc { font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+    <a href="#about" onclick="closeMobile()">À propos</a>
+    <a href="#programme" onclick="closeMobile()">Programme</a>
+    <a href="#clubs" onclick="closeMobile()">Clubs</a>
+    <a href="#ecole" onclick="closeMobile()">L'École</a>
+    <a href="#partenaires" onclick="closeMobile()">Partenaires</a>
+    <a href="#media" onclick="closeMobile()">Médias</a>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo-icon"><img src="0.svg"></div>
+      <div class="nav-brand-text">
+        <div class="abbr">ENPO</div>
+        <div class="full">Maurice Audin · Oran</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#programme">Programme</a></li>
+      <li><a href="#clubs">Clubs</a></li>
+      <li><a href="#ecole">L'École</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+      <li><a href="#media" class="nav-cta">Médias</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-accent-line"></div>
+      <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>École Nationale Polytechnique d'Oran – Maurice Audin</span>
+      </div>
+
+      <div class="hero-arabic">الأسبوع الوطني العلمي</div>
+
+      <h1 class="hero-title">
+        Semaine de la<br>
+        <span class="accent">Science</span>
+      </h1>
+
+      <p class="hero-subtitle">وزارة التعليم العالي والبحث العلمي · Ministère de l'Enseignement Supérieur</p>
+
+      <div class="hero-date">
+        <div class="hero-date-item">
+          <div class="hero-date-num">12</div>
+          <div class="hero-date-label">Avril</div>
+        </div>
+        <div class="hero-date-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="hero-date-item">
+          <div class="hero-date-num">16</div>
+          <div class="hero-date-label">Avril 2026</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#programme" class="btn-primary">
+          <i class="fas fa-calendar-days"></i>
+          Découvrir le programme
+        </a>
+        <a href="#about" class="btn-secondary">
+          <i class="fas fa-info-circle"></i>
+          En savoir plus
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Visual -->
+        <div class="about-visual reveal">
+          <div class="about-card-main">
+            <div class="about-stat-grid">
+              <div class="about-stat">
+                <div class="about-stat-num">5</div>
+                <div class="about-stat-label">Jours d'événements</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-num">3</div>
+                <div class="about-stat-label">Clubs scientifiques</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-num">16</div>
+                <div class="about-stat-label">Avril · Journée du Savoir</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-num">2026</div>
+                <div class="about-stat-label">Édition nationale</div>
+              </div>
+            </div>
+          </div>
+          <div class="about-tag"><i class="fas fa-star"></i> Journée du Savoir</div>
+        </div>
+
+        <!-- Text -->
+        <div class="about-text">
+          <div class="section-label reveal"><i class="fas fa-university"></i> L'événement</div>
+          <h2 class="section-title reveal reveal-delay-1">Un rendez-vous<br>scientifique national</h2>
+          <p class="section-desc reveal reveal-delay-2">
+            À l'occasion de la célébration de la <strong>Journée du Savoir</strong>, commémorée le 16 avril de chaque année, l'École Nationale Polytechnique organise la <strong>Semaine de la Science</strong>, placée sous la supervision du Directeur de l'établissement, le Professeur <strong>BOUKLI HACENE Fouad</strong>.
+          </p>
+          <p class="section-desc reveal reveal-delay-3" style="margin-top:1rem;">
+            Cet événement scientifique et culturel vise à valoriser les connaissances, stimuler la créativité des étudiants et renforcer les échanges entre l'université et les partenaires socio-économiques.
+          </p>
+
+          <div class="about-pillars reveal reveal-delay-3">
+            <div class="pillar-chip"><i class="fas fa-lightbulb"></i> Innovation</div>
+            <div class="pillar-chip"><i class="fas fa-flask"></i> Recherche</div>
+            <div class="pillar-chip"><i class="fas fa-handshake"></i> Partenariats</div>
+            <div class="pillar-chip"><i class="fas fa-rocket"></i> Entrepreneuriat</div>
+            <div class="pillar-chip"><i class="fas fa-robot"></i> Intelligence Artificielle</div>
+            <div class="pillar-chip"><i class="fas fa-gears"></i> Ingénierie</div>
+          </div>
+
+          <div class="director-card reveal reveal-delay-4">
+            <div class="director-avatar">
+              <img src="18.svg">
+            </div>
+            <div>
+              <div class="director-name">Prof. BOUKLI HACENE Fouad</div>
+              <div class="director-title">Directeur · École Nationale Polytechnique d'Oran</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAMME ============ -->
+  <section id="programme">
+    <div class="container">
+      <div class="programme-header">
+        <div class="section-label reveal" style="justify-content:center;"><i class="fas fa-calendar"></i> Programme officiel</div>
+        <h2 class="section-title light reveal reveal-delay-1">12 → 16 Avril 2026</h2>
+        <p class="section-desc light reveal reveal-delay-2" style="margin:0 auto;">Cinq journées intenses de science, d'innovation, de compétition et de rencontres académiques.</p>
+      </div>
+
+      <div class="timeline">
+
+        <!-- DAY 1 -->
+        <div class="timeline-item reveal" data-day="0">
+          <div class="tl-dot"><i class="fas fa-microphone"></i></div>
+          <div class="tl-card" onclick="toggleDay(this)">
+            <div class="tl-header">
+              <div class="tl-header-left">
+                <div class="tl-icon"><i class="fas fa-flag"></i></div>
+                <div>
+                  <div class="tl-date-label">Dimanche · 12 Avril 2026</div>
+                  <div class="tl-day-title">Ouverture & Lancement du Hackathon</div>
+                </div>
+              </div>
+              <div class="tl-toggle"><i class="fas fa-chevron-down"></i></div>
+            </div>
+            <div class="tl-body">
+              <div class="tl-body-inner">
+                <div class="tl-events">
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-sun"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Cérémonie d'ouverture officielle</div>
+                      <div class="tl-event-desc">Lancement solennel de la Semaine de la Science marquant le début des activités scientifiques et académiques.</div>
+                      <span class="tl-event-tag morning"><i class="fas fa-clock"></i> Matinée</span>
+                    </div>
+                  </div>
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-microphone"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Conférences sur l'entrepreneuriat, l'innovation et l'IA</div>
+                      <div class="tl-event-desc">Interventions d'experts sur les thématiques de l'entrepreneuriat, l'innovation technologique et l'intelligence artificielle.</div>
+                      <span class="tl-event-tag morning"><i class="fas fa-clock"></i> Matinée</span>
+                    </div>
+                  </div>
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-code"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Lancement du Hackathon Wilayal 2026</div>
+                      <div class="tl-event-desc">Coup d'envoi officiel du Hackathon organisé par le club scientifique Muhandis. Les équipes d'étudiants relèvent des défis technologiques réels dans un esprit de créativité et de collaboration.</div>
+                      <span class="tl-event-tag afternoon"><i class="fas fa-clock"></i> Après-midi</span>
+                      <div class="tl-special-badge"><i class="fas fa-users"></i> Muhandis Club</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="timeline-item reveal reveal-delay-1" data-day="1">
+          <div class="tl-dot"><i class="fas fa-chess"></i></div>
+          <div class="tl-card" onclick="toggleDay(this)">
+            <div class="tl-header">
+              <div class="tl-header-left">
+                <div class="tl-icon"><i class="fas fa-chess"></i></div>
+                <div>
+                  <div class="tl-date-label">Lundi · 13 Avril 2026</div>
+                  <div class="tl-day-title">Tournoi de Wilaya d'Échecs ♟️</div>
+                </div>
+              </div>
+              <div class="tl-toggle"><i class="fas fa-chevron-down"></i></div>
+            </div>
+            <div class="tl-body">
+              <div class="tl-body-inner">
+                <div class="tl-events">
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-chess-king"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Tournoi de wilaya d'échecs</div>
+                      <div class="tl-event-desc">Compétition intellectuelle stimulante réunissant les étudiants autour du jeu d'échecs. Cet événement promeut la réflexion stratégique, la concentration et l'esprit sportif.</div>
+                      <span class="tl-event-tag allday"><i class="fas fa-clock"></i> Journée entière</span>
+                      <div class="tl-special-badge"><i class="fas fa-trophy"></i> Ligue de wilaya des échecs · EPC</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 3 -->
+        <div class="timeline-item reveal reveal-delay-2" data-day="2">
+          <div class="tl-dot"><i class="fas fa-award"></i></div>
+          <div class="tl-card" onclick="toggleDay(this)">
+            <div class="tl-header">
+              <div class="tl-header-left">
+                <div class="tl-icon"><i class="fas fa-code-branch"></i></div>
+                <div>
+                  <div class="tl-date-label">Mardi · 14 Avril 2026</div>
+                  <div class="tl-day-title">Clôture Hackathon & Portes Ouvertes</div>
+                </div>
+              </div>
+              <div class="tl-toggle"><i class="fas fa-chevron-down"></i></div>
+            </div>
+            <div class="tl-body">
+              <div class="tl-body-inner">
+                <div class="tl-events">
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-award"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Clôture et remise de prix du Hackathon</div>
+                      <div class="tl-event-desc">Les équipes présentent leurs projets devant le jury. Les meilleures solutions innovantes sont primées et honorées pour leur créativité et leur ingéniosité.</div>
+                      <span class="tl-event-tag morning"><i class="fas fa-clock"></i> Matinée</span>
+                      <div class="tl-special-badge"><i class="fas fa-users"></i> Muhandis Club</div>
+                    </div>
+                  </div>
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-door-open"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Journées portes ouvertes pour les élèves du baccalauréat</div>
+                      <div class="tl-event-desc">L'école accueille les futurs bacheliers pour leur faire découvrir les filières, les activités scientifiques et le cadre de vie universitaire, dans l'objectif de les inspirer et les orienter.</div>
+                      <span class="tl-event-tag afternoon"><i class="fas fa-clock"></i> Après-midi</span>
+                      <div class="tl-special-badge"><i class="fas fa-wind"></i> Mecaflow Club</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 4 -->
+        <div class="timeline-item reveal reveal-delay-3" data-day="3">
+          <div class="tl-dot"><i class="fas fa-gears"></i></div>
+          <div class="tl-card" onclick="toggleDay(this)">
+            <div class="tl-header">
+              <div class="tl-header-left">
+                <div class="tl-icon"><i class="fas fa-bolt"></i></div>
+                <div>
+                  <div class="tl-date-label">Mercredi · 15 Avril 2026</div>
+                  <div class="tl-day-title">Atelier Génie Électrique & Tournoi Sportif</div>
+                </div>
+              </div>
+              <div class="tl-toggle"><i class="fas fa-chevron-down"></i></div>
+            </div>
+            <div class="tl-body">
+              <div class="tl-body-inner">
+                <div class="tl-events">
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-gears"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Atelier — Département de Génie Électrique</div>
+                      <div class="tl-event-desc">Atelier pratique permettant aux étudiants d'approfondir leurs connaissances et développer leurs compétences techniques dans le domaine du génie électrique.</div>
+                      <span class="tl-event-tag morning"><i class="fas fa-clock"></i> Matinée</span>
+                    </div>
+                  </div>
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-futbol"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Tournoi sportif inter-départements</div>
+                      <div class="tl-event-desc">À l'occasion de la Journée du Savoir, un tournoi sportif rassemble les étudiants de tous les départements dans un esprit de fair-play, de discipline et de solidarité universitaire.</div>
+                      <span class="tl-event-tag afternoon"><i class="fas fa-clock"></i> Après-midi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 5 -->
+        <div class="timeline-item reveal reveal-delay-4" data-day="4">
+          <div class="tl-dot"><i class="fas fa-star"></i></div>
+          <div class="tl-card" onclick="toggleDay(this)">
+            <div class="tl-header">
+              <div class="tl-header-left">
+                <div class="tl-icon"><i class="fas fa-medal"></i></div>
+                <div>
+                  <div class="tl-date-label">Jeudi · 16 Avril 2026 · Journée du Savoir</div>
+                  <div class="tl-day-title">Conférence Nationale & Cérémonie de Clôture</div>
+                </div>
+              </div>
+              <div class="tl-toggle"><i class="fas fa-chevron-down"></i></div>
+            </div>
+            <div class="tl-body">
+              <div class="tl-body-inner">
+                <div class="tl-final-badge">
+                  <i class="fas fa-star"></i>
+                  <div class="tl-final-badge-text">Journée Nationale du Savoir — 16 Avril 2026</div>
+                </div>
+                <div class="tl-events">
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-industry"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Conférence nationale sur la valorisation des matières premières</div>
+                      <div class="tl-event-desc">Journée nationale avec la participation des partenaires sociaux et économiques, axée sur la valorisation des matières premières et le développement industriel national.</div>
+                      <span class="tl-event-tag morning"><i class="fas fa-clock"></i> Matinée</span>
+                    </div>
+                  </div>
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-flask"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Exposition finale — Innovations & Clubs scientifiques</div>
+                      <div class="tl-event-desc">Vitrine prestigieuse des innovations, projets et réalisations des clubs scientifiques et des laboratoires de recherche de l'école, développés tout au long de la semaine.</div>
+                      <span class="tl-event-tag afternoon"><i class="fas fa-clock"></i> Après-midi</span>
+                    </div>
+                  </div>
+                  <div class="tl-event">
+                    <div class="tl-event-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="tl-event-content">
+                      <div class="tl-event-title">Cérémonie officielle de clôture</div>
+                      <div class="tl-event-desc">Clôture en présence des partenaires économiques et sociaux, réaffirmant l'engagement de l'école à promouvoir la recherche, l'innovation et le développement national.</div>
+                      <span class="tl-event-tag afternoon"><i class="fas fa-clock"></i> Fin de journée</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end timeline -->
+    </div>
+  </section>
+
+  <!-- ============ CLUBS ============ -->
+  <section id="clubs">
+    <div class="container">
+      <div class="clubs-header">
+        <div>
+          <div class="section-label reveal"><i class="fas fa-users"></i> Clubs scientifiques</div>
+          <h2 class="section-title reveal reveal-delay-1">L'innovation<br>étudiante à l'honneur</h2>
+        </div>
+        <p class="section-desc reveal reveal-delay-2">Trois clubs au cœur de l'organisation de cet événement national, animés par la passion de la science et de l'ingénierie.</p>
+      </div>
+
+      <div class="clubs-grid">
+        
+        <div class="club-card reveal reveal-delay-1">
+          <div class="club-icon"><img src="EPC.svg"></div>
+          <div class="club-name">Engineering Pioneers Club</div>
+          <div class="club-role">Tournoi d'Échecs régional</div>
+          <p class="club-desc">En coordination avec la Ligue de wilaya des échecs, ce club organise le tournoi d'échecs de wilaya, une compétition intellectuelle qui valorise la réflexion stratégique, la concentration et les principes du fair-play au sein de la communauté universitaire.</p>
+        </div>
+        <div class="club-card reveal reveal-delay-2">
+          <div class="club-icon"><img src="Mecaflow.svg"></div>
+          <div class="club-name">Mecaflow Club</div>
+          <div class="club-role">Journées Portes Ouvertes</div>
+          <p class="club-desc">Ce club spécialisé en mécanique et ingénierie anime les journées portes ouvertes destinées aux élèves du baccalauréat, en leur faisant découvrir les richesses scientifiques de l'école et en les inspirant à rejoindre des parcours d'excellence en sciences et ingénierie.</p>
+        </div>
+        <div class="club-card reveal">
+          <div class="club-icon"><img src="Muhandis.svg"></div>
+          <div class="club-name">Muhandis Club</div>
+          <div class="club-role">Hackathon Wilayal 2026</div>
+          <p class="club-desc">Organisateur du Hackathon Wilayal 2026, ce club réunit des étudiants passionnés de technologie et d'innovation, engagés à proposer des solutions innovantes face à des défis réels. Les équipes travaillent en collaboration intense, mêlant créativité, rigueur technique et esprit d'entreprise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ÉCOLE ============ -->
+  <section id="ecole">
+    <div class="container">
+      <div class="school-layout">
+        <div>
+          <div class="section-label reveal"><i class="fas fa-building-columns"></i> L'établissement</div>
+          <h2 class="section-title reveal reveal-delay-1">École Nationale<br>Polytechnique d'Oran</h2>
+          <p class="section-desc reveal reveal-delay-2">Une grande école d'ingénieurs d'excellence, formant les ingénieurs et chercheurs qui façonnent le développement industriel et scientifique de l'Algérie.</p>
+
+          <div class="dept-list reveal reveal-delay-3">
+            <div class="dept-item">
+              <i class="fas fa-gears dept-icon"></i>
+              <span class="dept-name">Génie Mécanique</span>
+            </div>
+            <div class="dept-item">
+              <i class="fas fa-bolt dept-icon"></i>
+              <span class="dept-name">Génie Électrique</span>
+            </div>
+            <div class="dept-item">
+              <i class="fas fa-computer dept-icon"></i>
+              <span class="dept-name">Génie des Systemes</span>
+            </div>
+            <div class="dept-item">
+              <i class="fas fa-atom dept-icon"></i>
+              <span class="dept-name">Génie des Procédés</span>
+            </div>
+            <div class="dept-item">
+              <i class="fas fa-hard-hat dept-icon"></i>
+              <span class="dept-name">Génie Civil</span>
+            </div>
+            <div class="dept-item">
+              <i class="fas fa-industry dept-icon"></i>
+              <span class="dept-name">Génie Industriel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="school-visual reveal reveal-delay-2">
+          <div class="school-card">
+            <div class="school-card-title">ENPO<br>Maurice Audin</div>
+            <div class="school-card-sub">École Nationale Polytechnique d'Oran</div>
+            <div class="school-metrics">
+              <div class="school-metric">
+                <div class="school-metric-num">+30 ans</div>
+                <div class="school-metric-label">Années d'excellence</div>
+              </div>
+              <div class="school-metric">
+                <div class="school-metric-num">6</div>
+                <div class="school-metric-label">Départements</div>
+              </div>
+              <div class="school-metric">
+                <div class="school-metric-num">13</div>
+                <div class="school-metric-label">Specialités</div>
+              </div>
+              <div class="school-metric">
+                <div class="school-metric-num">🏆</div>
+                <div class="school-metric-label">Excellence nationale</div>
+              </div>
+            </div>
+            <div class="school-location">
+              <i class="fas fa-location-dot"></i>
+              <span>Oran, Algérie · وهران</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTENAIRES ============ -->
+  <section id="partenaires">
+    <div class="container">
+      <div class="partners-header">
+        <div class="section-label reveal" style="justify-content:center;"><i class="fas fa-handshake"></i> Partenariats</div>
+        <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">Partenaires & Soutiens</h2>
+        <p class="section-desc reveal reveal-delay-2" style="margin:0 auto;text-align:center;">L'école collabore avec des institutions académiques, des entreprises et des partenaires sociaux pour renforcer les liens université–industrie.</p>
+      </div>
+
+      <div class="partners-grid">
+        <div class="partner-card reveal">
+          <div class="partner-logo-placeholder"><i class="fas fa-landmark"></i></div>
+          <div class="partner-name">Ministère de l'Enseignement Supérieur</div>
+          <div class="partner-type">Institutionnel</div>
+        </div>
+        <div class="partner-card reveal reveal-delay-1">
+          <div class="partner-logo-placeholder"><i class="fas fa-city"></i></div>
+          <div class="partner-name">Wilaya d'Oran</div>
+          <div class="partner-type">Institutionnel</div>
+        </div>
+        <div class="partner-card reveal reveal-delay-2">
+          <div class="partner-logo-placeholder"><i class="fas fa-chess-board"></i></div>
+          <div class="partner-name">Ligue de Wilaya des Échecs</div>
+          <div class="partner-type">Partenaire sportif</div>
+        </div>
+        <div class="partner-card reveal reveal-delay-1">
+          <div class="partner-logo-placeholder"><i class="fas fa-industry"></i></div>
+          <div class="partner-name">Partenaires Économiques</div>
+          <div class="partner-type">Entreprises & Industrie</div>
+        </div>
+        <div class="partner-card reveal reveal-delay-2">
+          <div class="partner-logo-placeholder"><i class="fas fa-people-group"></i></div>
+          <div class="partner-name">Partenaires Sociaux</div>
+          <div class="partner-type">Société civile</div>
+        </div>
+        <div class="partner-card reveal reveal-delay-3">
+          <div class="partner-logo-placeholder"><i class="fas fa-microscope"></i></div>
+          <div class="partner-name">Laboratoire de Recherche</div>
+          <div class="partner-type">Académique</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEDIA ============ -->
+  <section id="media">
+    <div class="container">
+      <div class="media-header">
+        <div class="section-label reveal" style="justify-content:center;color:var(--gold);"><i class="fas fa-camera"></i> Galeries d'Inspiration</div>
+        <h2 class="section-title light reveal reveal-delay-1" style="text-align:center;">Projets & Réalisations</h2>
+        <p class="section-desc light reveal reveal-delay-2" style="margin:0 auto;text-align:center;">Découvrez nos projets passés, stands et événements précédents qui nous inspirent pour cette édition 2026.</p>
+      </div>
+
+      <div class="gallery-categories">
+        <!-- PORTE OUVERT -->
+        <div class="category-section reveal" data-category="openday">
+          <h3 class="category-title">Porte ouverte</h3>
+          <div class="category-gallery">
+            <div class="gallery-item">
+              <div class="gallery-placeholder">
+                <img src="18.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Édition passée</div></div>
+            </div>
+           
+            <div class="gallery-item reveal reveal-delay-2">
+              <div class="gallery-placeholder">
+                <img src="4.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Événement</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HACKATHON WILAYAL -->
+        <div class="category-section reveal reveal-delay-1" data-category="hackathon">
+          <h3 class="category-title">Hackathon & Projets Tech</h3>
+          <div class="category-gallery">
+            <div class="gallery-item">
+              <div class="gallery-placeholder">
+                <img src="10.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Stand tech</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+              <div class="gallery-placeholder">
+                <img src="9.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Développement</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+              <div class="gallery-placeholder">
+                <img src="6.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Innovation</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+              <div class="gallery-placeholder">
+                <img src="5.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Innovation</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+              <div class="gallery-placeholder">
+                <img src="12.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Innovation</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOURNOIS -->
+        <div class="category-section reveal reveal-delay-2" data-category="tournaments">
+          <h3 class="category-title">Tournois</h3>
+          <div class="category-gallery">
+            <div class="gallery-item">
+              <div class="gallery-placeholder">
+                <img src="19.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Tournoi</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+              <div class="gallery-placeholder">
+                <img src="14.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Compétition</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+              <div class="gallery-placeholder">
+                <img src="3.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Match</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPOSITION SCIENTIFIQUE -->
+        <div class="category-section reveal reveal-delay-3" data-category="science">
+          <h3 class="category-title">Exposition Scientifique</h3>
+          <div class="category-gallery">
+            <div class="gallery-item">
+              <div class="gallery-placeholder">
+                <img src="11.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Exposition</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+              <div class="gallery-placeholder">
+                <img src="12.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Stand scientifique</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+              <div class="gallery-placeholder">
+                <img src="20.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Laboratoire</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-3">
+              <div class="gallery-placeholder">
+                <img src="8.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Projets</div></div>
+            </div>
+            <div class="gallery-item reveal">
+              <div class="gallery-placeholder">
+                <img src="13.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Démonstration</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENTS -->
+        <div class="category-section reveal reveal-delay-4" data-category="events">
+          <h3 class="category-title">Events</h3>
+          <div class="category-gallery">
+            <div class="gallery-item">
+              <div class="gallery-placeholder">
+                <img src="20.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Clôture</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+              <div class="gallery-placeholder">
+                <img src="22.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Remise de prix</div></div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+              <div class="gallery-placeholder">
+                <img src="11.svg" class="gallery-svg">
+              </div>
+              <div class="gallery-overlay"><div class="gallery-overlay-text"><i class="fas fa-expand"></i> Événement</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-icon"><img src="0.svg"></div>
+            <div class="footer-logo-text">
+              <div class="abbr">ENPO</div>
+              <div class="full">Maurice Audin · Oran</div>
+            </div>
+          </div>
+          <p class="footer-desc">École Nationale Polytechnique d'Oran – Maurice Audin. Former les ingénieurs et chercheurs qui construisent l'Algérie de demain.</p>
+          <div class="footer-ministry">
+            <i class="fas fa-shield-halved"></i>
+            <p>وزارة التعليم العالي والبحث العلمي<br>Ministère de l'Enseignement Supérieur et de la Recherche Scientifique</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#programme">Programme</a></li>
+            <li><a href="#clubs">Clubs scientifiques</a></li>
+            <li><a href="#ecole">L'École</a></li>
+            <li><a href="#partenaires">Partenaires</a></li>
+            <li><a href="#media">Médias</a></li>
+          </ul>
+        </div>
+
+        <!-- Event -->
+        <div>
+          <div class="footer-col-title">L'événement</div>
+          <ul class="footer-links">
+            <li><a href="#">12 Avril — Ouverture</a></li>
+            <li><a href="#">13 Avril — Échecs</a></li>
+            <li><a href="#">14 Avril — Hackathon</a></li>
+            <li><a href="#">15 Avril — Ateliers</a></li>
+            <li><a href="#">16 Avril — Clôture</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item">
+            <i class="fas fa-location-dot"></i>
+            <span>Oran, Algérie<br>وهران، الجزائر</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-globe"></i>
+            <span><a href="https://www.enp-oran.dz/" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;">www.enp-oran.dz</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span><a href="mailto:direction@enp-oran.dz" style="color: inherit; text-decoration: none; cursor: pointer;">direction@enp-oran.dz</a></span>
+          </div>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/ENPOranMA" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/polytech-oran-752b911a5/" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://fr.wikipedia.org/wiki/%C3%89cole_nationale_polytechnique_d%27Oran" target="_blank" class="social-link"><i class="fab fa-wikipedia-w"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">© 2026 École Nationale Polytechnique d'Oran – Maurice Audin. Tous droits réservés.</div>
+        <div class="footer-bottom-right">
+          <span>Semaine de la Science 2026</span>
+          <div class="dot"></div>
+          <span>12 – 16 Avril</span>
+          <div class="dot"></div>
+          <span>Oran, Algérie</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    /* =============================================
+       PROGRESS BAR
+       ============================================= */
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      progressBar.style.width = progress + '%';
+    });
+
+    /* =============================================
+       NAV SCROLL EFFECT
+       ============================================= */
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id]');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      // Active nav link
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) {
+          a.classList.add('active');
+        }
+      });
+    });
+
+    /* =============================================
+       MOBILE MENU
+       ============================================= */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    mobileClose.addEventListener('click', closeMobile);
+    
+    // Fermer le menu quand on clique sur un lien
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', closeMobile);
+    });
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+    }
+
+    /* =============================================
+       REVEAL ON SCROLL
+       ============================================= */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    /* =============================================
+       TIMELINE TOGGLE
+       ============================================= */
+    function toggleDay(card) {
+      const item = card.closest('.timeline-item');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.timeline-item').forEach(i => i.classList.remove('open'));
+
+      // Open clicked if it was closed
+      if (!isOpen) {
+        item.classList.add('open');
+      }
+    }
+
+    /* =============================================
+       HERO PARTICLES
+       ============================================= */
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const count = 25;
+
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.width = (Math.random() * 3 + 1) + 'px';
+        p.style.height = p.style.width;
+        p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 15) + 's';
+        container.appendChild(p);
+      }
+    }
+
+    createParticles();
+
+    /* =============================================
+       SMOOTH SCROLL
+       ============================================= */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    /* =============================================
+       AUTO-OPEN FIRST TIMELINE ITEM
+       ============================================= */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const firstItem = document.querySelector('.timeline-item');
+        if (firstItem) {
+          firstItem.classList.add('open');
+        }
+      }, 800);
+    });
+  </script>
+</body>
+</html>
